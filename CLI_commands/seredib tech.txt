@@ -1,0 +1,140 @@
+
+#Secure Small Office Network Design
+
+Project Title
+
+Secure Small Office Network Design with VLAN Segmentation and Firewall Protection
+
+
+#Project Objective
+
+vlan creation and distribute ip addresses using DHCP and inter vlan communication
+
+
+
+#Scenario Description
+
+A small office requires a secure internal network to support daily business operations such as administration, HR , marketing, and IT services. The organization also needs internet access, internal servers, and strong security controls.
+
+
+
+
+
+#Network Requirements
+
+
+Functional Requirements
+
+Internet access for all departments
+
+Centralized server access
+
+Inter-department communication where required
+
+DHCP-based IP allocation
+
+
+
+# Security Requirements
+
+Network segmentation using VLANs
+
+Firewall protection at the network edge
+
+
+
+# Network Topology
+
+Topology Type: Star Topology
+
+Core (Router ) It service department
+
+Distribution (Layer 3 Switch)
+
+Access (Layer 2 Switches)
+
+
+# Network Devices Used
+
+Router
+
+Layer 3 Switch (Inter-VLAN routing)
+
+Layer 2 Switches (Access layer)
+
+Servers (File, Web, DNS,DHCP)
+
+End-user PCs and printers
+
+#devices
+
+
+
+
+
+# IP Addressing & VLAN Plan
+
+Department	VLAN ID	Network
+IT service	10	192.168.10.0/24
+Admin		20	192.168.20.0/24
+Marketing	30	192.168.30.0/24
+HR		40	192.168.40.0/24
+
+
+
+excluded ip addresses-
+
+192.168.10.1 -192.168.10.10
+192.168.20.1 -192.168.20.10
+192.168.30.1 -192.168.30.10
+192.168.40.1 -192.168.40.10
+
+
+
+
+# VLAN & Routing Design
+
+Each department is assigned a separate VLAN
+
+Inter-VLAN routing is handled by the Layer 3 Switch that is located in it service dep
+
+
+
+
+
+# improvement for Security Measures
+
+
+Port security on switches
+
+Strong password policies
+
+Role-based access for IT administrators
+
+limited inter vlan communication
+
+
+Disable unused switch ports
+
+Logging and monitoring enabled
+
+
+
+
+
+
+
+# Simulation & Tools
+
+This network designed and tested using:
+
+Cisco Packet Tracer
+
+
+#Conclusion
+
+this design is for demonstrate how small network works using VLAN s and distributr IP address using DHCP server.
+
+
+
+

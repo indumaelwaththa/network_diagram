@@ -1,0 +1,73 @@
+this is in the admin department switch
+
+
+en
+config t
+
+
+-- create vlans--
+vlan 10
+name IT
+vlan 20
+name admin
+
+exit
+
+--allowing the access of vlan --
+
+int range f0/2-24  (maximum of 23 devices can be added but this number can expand by using another switch that connects to the existing switch in the department)
+switchport mode access 
+switchport access vlan 20
+no sh
+exit
+
+
+
+#this is in the marketing department switch
+
+
+en
+config t
+
+
+-- create vlans--
+vlan 10
+name IT
+vlan 30
+name marketing
+
+exit
+
+--allowing the access of vlan --
+
+int range f0/2-24  
+switchport mode access 
+switchport access vlan 30
+no sh
+exit
+
+
+
+
+#this is in the HR department switch
+
+
+en
+config t
+
+
+-- create vlans--
+vlan 10
+name IT
+vlan 40
+name HR
+
+exit
+
+--allowing the access of vlan --
+
+int range f0/2-24  
+switchport mode access 
+switchport access vlan 40
+no sh
+exit

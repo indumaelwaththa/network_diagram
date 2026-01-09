@@ -1,0 +1,107 @@
+*In the main switch that located in the IT service department*
+
+This switch needs to be an multi layer switch to create vlans and to route without an router
+
+start
+
+-----
+
+en
+config t
+
+
+-- create vlans --
+
+vlan 10
+name IT
+
+vlan 20
+name admin
+
+vlan 30
+name Marketing
+
+vlan 40
+name hr
+
+exit
+
+
+--give ip addresses to vlans --
+int vlan 10
+ip address 192.168.10.1 255.255.255.0
+no sh
+exit
+
+int vlan 20
+ip address 192.168.20.1 255.255.255.0
+no sh
+exit
+
+int vlan 30
+ip address 192.168.30.1 255.255.255.0
+no sh
+exit
+
+int vlan 40
+ip address 192.168.40.1 255.255.255.0
+no sh
+exit
+
+
+ip dhcp pool excluded-address 192.168.10.1 192.168.10.10
+ip dhcp pool excluded-address 192.168.20.1 192.168.20.10
+ip dhcp pool excluded-address 192.168.30.1 192.168.30.10
+ip dhcp pool excluded-address 192.168.40.1 192.168.40.10
+
+-- create dhcp pools --
+
+ip dhcp pool vlan10
+network 192.168.10.0 255.255.255.0
+default-router 192.168.10.1
+dns 8.8.8.8 
+exit
+
+ip dhcp pool vlan20
+network 192.168.20.0 255.255.255.0
+default-router 192.168.20.1
+dns 8.8.8.8 
+exit
+
+ip dhcp pool vlan30
+network 192.168.30.0 255.255.255.0
+default-router 192.168.30.1
+dns 8.8.8.8 
+exit
+
+ip dhcp pool vlan40
+network 192.168.40.0 255.255.255.0
+default-router 192.168.40.1
+dns 8.8.8.8 
+exit
+
+
+--allowing trunks to route between vlans--
+
+
+int range f0/3-5 (this range should be the ports that connects to the each department switch)
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40
+no sh
+exit
+
+
+-- allowing to route--
+
+ip routing
+
+
+-- distributing ip to the it dep devices--
+int range f0/6-24
+switchport mode access
+switchport access vlan 10
+no sh
+exit
+
+
+
